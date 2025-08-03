@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commander Browser</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: linear-gradient(to bottom, #f4d07e, #ffe8b3);
+      font-family: 'Great Vibes', cursive;
+      color: silver;
+      overflow-x: hidden;
+      transition: background 0.5s;
+    }
+    body.dark-mode {
+      background: linear-gradient(to bottom, #1e1e1e, #3a3a3a);
+      color: white;
+    }
+    header {
+      padding: 20px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      font-size: 36px;
+      font-weight: bold;
+      text-shadow: 2px 2px #b8860b;
+    }
+    .dragon {
+      position: absolute;
+      width: 120px;
+      top: 20%;
+      left: -150px;
+      animation: flyDragon 20s linear infinite;
+      z-index: 0;
+    }
+    @keyframes flyDragon {
+      0% { left: -150px; transform: scaleX(1); }
+      50% { left: 100vw; transform: scaleX(1); }
+      51% { transform: scaleX(-1); }
+      100% { left: -150px; transform: scaleX(-1); }
+    }
+    nav {
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav button {
+      background-color: #b8860b;
+      border: 2px solid silver;
+      color: silver;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    nav button:hover {
+      background-color: silver;
+      color: black;
+    }
+    .game-bar {
+      display: flex;
+      overflow-x: auto;
+      padding: 10px;
+      gap: 15px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-top: 2px solid silver;
+      border-bottom: 2px solid silver;
+      margin: 20px 0;
+    }
+    .game-bar a {
+      flex: 0 0 auto;
+      padding: 12px 20px;
+      font-size: 18px;
+      color: silver;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid silver;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    .game-bar a:hover {
+      background-color: silver;
+      color: black;
+    }
+    main {
+      padding: 30px;
+      text-align: center;
+      z-index: 1;
+      position: relative;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      background-color: rgba(0, 0, 0, 0.4);
+      color: #ddd;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    🐉 Commander Ammad's Web Browser 🐲
+  </header>
+
+  <!-- 🐉 Flying dragon -->
+  <img src="images/dragon.gif" alt="Dragon" class="dragon" />
+
+  <!-- Navigation -->
+  <nav>
+    <button onclick="history.back()">⬅️ Back</button>
+    <button onclick="location.href='index.html'">🏠 Home</button>
+    <button onclick="history.forward()">➡️ Forward</button>
+    <button onclick="document.body.classList.toggle('dark-mode')">🌙 Toggle Theme</button>
+  </nav>
+
+  <!-- 🎮 Game Bar -->
+  <div class="game-bar">
+    <a href="https://cardgames.io/spidersolitaire/" target="_blank">🕷 Spider</a>
+    <a href="https://cardgames.io/solitaire/" target="_blank">🃏 Solitaire</a>
+    <a href="https://cardgames.io/mahjong/" target="_blank">🀄 Mahjong</a>
+    <a href="https://js-dos.com/games/doom.exe.html" target="_blank">👹 Doom</a>
+    <a href="https://www.roblox.com" target="_blank">🎮 Roblox</a>
+    <a href="https://poki.com/en/g/subway-surfers" target="_blank">🚄 Subway Surfers</a>
+    <a href="https://cardgames.io/" target="_blank">🧠 All Games</a>
+  </div>
+
+  <!-- 💬 Welcome -->
+  <main>
+    <h2>Welcome to Commander Ammad’s Browser!</h2>
+    <p>It's clean, smooth, and ready for command!</p>
+  </main>
+
+  <footer>
+    Built by Commander Ammad • Hosting via Vercel ⚙️🌍
+  </footer>
+
+</body>
+</html>
